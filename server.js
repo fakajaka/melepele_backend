@@ -31,11 +31,11 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
 });
 
-// Start cron jobs when enabled
-if (process.env.NODE_ENV === 'production' || process.env.ENABLE_CRON === 'true') {
-  require('./src/cron/scheduler');
-}
-
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
+
+  // Start cron jobs after server is ready
+  if (process.env.NODE_ENV === 'production' || process.env.ENABLE_CRON === 'true') {
+    require('./src/cron/scheduler');
+  }
 });
